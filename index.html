@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#050907" />
+    <meta name="description" content="MATRIX — The Game. Uma experiência de ação sci-fi multiplataforma." />
+    <title>MATRIX — THE GAME</title>
+  </head>
+  <body>
+    <div id="game-root">
+      <canvas id="game-canvas" aria-label="Área de jogo"></canvas>
+      <div id="hud">
+        <div class="hud-top">
+          <div class="brand"><span class="brand-mark">M</span><span>MATRIX <small>THE GAME</small></span></div>
+          <div class="mission"><span class="eyebrow">MISSÃO ATUAL</span><strong id="mission-name">01 — DESPERTAR</strong></div>
+          <button id="pause-button" class="icon-button" aria-label="Pausar jogo">Ⅱ</button>
+        </div>
+        <div class="hud-bottom">
+          <div class="health-wrap"><span class="eyebrow">INTEGRIDADE</span><div class="health-track"><div id="health-fill"></div></div></div>
+          <div class="objective" id="objective">Elimine os agentes hostis.</div>
+          <div class="counter"><span class="eyebrow">AMEAÇAS</span><strong id="enemy-count">0</strong></div>
+        </div>
+      </div>
+      <div id="overlay" class="overlay">
+        <div class="panel">
+          <div class="overline">UMA REALIDADE NÃO É O QUE PARECE</div>
+          <h1>MATRIX<span>THE GAME</span></h1>
+          <p id="panel-copy">Entre na simulação. Sobreviva aos agentes. Descubra o que existe por trás do código.</p>
+          <button id="start-button" class="primary-button">INICIAR MISSÃO</button>
+          <p class="controls-note">PC: WASD mover · mouse mirar · clique atacar · Shift esquivar · Espaço Bullet Time</p>
+          <p class="controls-note mobile-note">Celular/tablet: analógico esquerdo para mover · botões para atacar e esquivar</p>
+        </div>
+      </div>
+      <div id="touch-controls" aria-hidden="true">
+        <div id="joystick" class="joystick"><div id="stick-knob"></div></div>
+        <div class="touch-actions"><button id="dodge-touch">ESQUIVA</button><button id="attack-touch">ATACAR</button><button id="bullet-touch">BULLET<br>TIME</button></div>
+      </div>
+      <div id="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

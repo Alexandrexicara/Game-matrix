@@ -63,7 +63,7 @@ function toast(s){ui.toast.textContent=s;ui.toast.classList.add('show');setTimeo
 function updateHud(){ui.health.style.width=health+'%';ui.count.textContent=enemies.length;ui.objective.textContent=enemies.length?'Elimine os agentes hostis.':'Área segura. Missão concluída.'}
 function start(){if(health<=0||enemies.length===0){health=100;score=0;for(const e of enemies)scene.remove(e.mesh);enemies.length=0;if(waveIndex===0&&chapterIndex===0){}beginWave();}running=true;paused=false;ui.overlay.classList.add('hidden');updateHud();toast('SIMULAÇÃO INICIADA');}
 function stopPanel(title,copy,button){ui.copy.textContent=copy;ui.start.textContent=button;ui.overlay.querySelector('h1').innerHTML=title+'<span>THE GAME</span>';ui.overlay.classList.remove('hidden');}
-ui.start.addEventListener('click',start);
+ui.start.onclick=()=>start();
 ui.pause.addEventListener('click',()=>{if(!running)return;paused=!paused;if(paused)stopPanel('PAUSADO','A simulação está suspensa. Retome quando estiver pronto.','CONTINUAR');else ui.overlay.classList.add('hidden');});
 document.addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='Space'&&running&&!paused){bulletTime=true;bulletTimer=2.8;}if(e.code==='ShiftLeft'||e.code==='ShiftRight')dodge();if(e.code==='Escape'&&running){paused=!paused;if(paused)stopPanel('PAUSADO','A simulação está suspensa.','CONTINUAR');else ui.overlay.classList.add('hidden');}});
 document.addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space')bulletTime=false;});

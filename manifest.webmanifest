@@ -1,0 +1,13 @@
+{
+  "name": "MATRIX — THE GAME",
+  "short_name": "MATRIX",
+  "description": "Jogo de ação 3D sci-fi multiplataforma.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#030604",
+  "theme_color": "#050907",
+  "icons": [{"src":"/matrix-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
